@@ -54,13 +54,23 @@
         'Sea Freight' => null,
     ];
 
-    $partners = [
-        'Arunika Maritime' => 'globe-alt',
-        'Lintas Kargo' => 'arrows-right-left',
-        'Jala Terminal' => 'squares-2x2',
-        'Teras Freight' => 'truck',
-        'Nusa Portworks' => 'building-office-2',
-        'Raya Supply' => 'rectangle-stack',
+    $partnerRows = [
+        [
+            'Arunika Maritime' => ['heroicon-s-globe-alt', 'text-[#075056]'],
+            'Lintas Kargo' => ['heroicon-s-arrows-right-left', 'text-[#B24713] uppercase tracking-tight'],
+            'Jala Terminal' => ['heroicon-s-squares-2x2', 'text-[#245097]'],
+            'Teras Freight' => ['heroicon-o-truck', 'text-[#452587] italic'],
+            'Nusa Portworks' => ['heroicon-s-building-office-2', 'text-[#154337] uppercase tracking-tight'],
+            'Raya Supply' => ['heroicon-o-rectangle-stack', 'text-[#34476D]'],
+        ],
+        [
+            'Benua Express' => ['heroicon-s-paper-airplane', 'text-[#204977] italic'],
+            'Samudra Link' => ['heroicon-s-signal', 'text-[#146C62]'],
+            'Orbit Kargo' => ['heroicon-o-cube', 'text-[#2C2F64] uppercase tracking-tight'],
+            'Delta Terminal' => ['heroicon-s-swatch', 'text-[#98512D]'],
+            'Laju Logistik' => ['heroicon-s-bolt', 'text-[#664198] italic'],
+            'Cakra Shipping' => ['heroicon-o-globe-alt', 'text-[#075056] uppercase tracking-tight'],
+        ],
     ];
 
     $aboutTags = [
@@ -92,7 +102,7 @@
                     PT. PHALAMAS WIRAMUSTI
                 </p>
 
-                <h1 class="home-hero-heading max-w-4xl text-5xl font-semibold leading-[1.05] tracking-[-0.04em] max-[359px]:text-[2.65rem] sm:text-7xl lg:text-8xl" data-reveal="hero" data-reveal-delay="80">
+                <h1 class="max-w-4xl text-5xl font-semibold leading-[1.05] tracking-[-0.04em] max-[359px]:text-[2.65rem] sm:text-7xl lg:text-8xl" data-reveal="hero" data-reveal-delay="80">
                     Moving cargo.<br>
 
                     <span class="font-normal text-[#E4EEF0]">
@@ -200,47 +210,57 @@
         </section>
 
         {{-- INFORMASI SINGKAT --}}
-        <div class="bg-[#075056] py-10 text-white">
-            <div class="mx-auto grid w-full max-w-7xl grid-cols-3 divide-x divide-white/20 px-5 text-center md:px-10">
+        <div class="bg-[#075056] py-8 text-white lg:py-11">
+            <dl class="mx-auto grid w-full max-w-7xl grid-cols-3 gap-3 px-4 md:gap-6 md:px-10">
                 @foreach ([
-                    '24/7' => 'Operational support',
-                    '03' => 'Locations in East Java',
-                    'K3' => 'Safety in every operation',
-                ] as $number => $caption)
-                    <div class="px-2">
-                        <p class="text-4xl tracking-tight md:text-6xl">
-                            {{ $number }}
-                        </p>
-
-                        <p class="mt-3 text-[10px] text-white/70 md:text-sm">
+                    ['24/7', 'Operational support'],
+                    ['03', 'Locations in East Java'],
+                    ['K3', 'Safety in every operation'],
+                ] as [$number, $caption])
+                    <div class="flex flex-col items-center justify-center gap-2 text-center md:flex-row md:gap-4 md:text-left lg:gap-6">
+                        <dt class="max-w-36 text-xs leading-tight text-white/85 md:order-2 md:text-sm lg:text-base">
                             {{ $caption }}
-                        </p>
+                        </dt>
+
+                        <dd class="order-first text-3xl font-semibold tracking-tight md:text-5xl lg:text-6xl">
+                            {{ $number }}
+                        </dd>
                     </div>
                 @endforeach
-            </div>
+            </dl>
         </div>
 
         {{-- PARTNERSHIP --}}
         <section
             id="partnership"
-            class="scroll-mt-28 bg-white py-20 lg:py-28"
+            class="scroll-mt-28 bg-white pb-14 pt-16 lg:pb-20 lg:pt-28"
+            aria-labelledby="partnership-title"
         >
-            <div class="mx-auto w-full max-w-7xl px-5 md:px-10">
-                <div class="grid items-end gap-5 md:grid-cols-[1.2fr_1fr]" data-reveal>
-                    <h2 class="text-4xl leading-tight tracking-tight md:text-5xl">
-                        Our <strong>Partnership</strong>
-                    </h2>
+            <header class="mx-auto grid w-full max-w-7xl items-center gap-5 px-5 md:grid-cols-[1fr_1.15fr] md:px-10" data-reveal>
+                <h2 id="partnership-title" class="text-4xl leading-tight tracking-tight md:text-5xl lg:text-6xl">
+                    Our <strong>Partnership</strong>
+                </h2>
 
-                    <p class="max-w-md text-sm leading-relaxed text-slate-600 md:justify-self-end">
-                        Kolaborasi untuk rantai logistik yang lebih terhubung.
-                    </p>
-                </div>
+                <p class="max-w-2xl text-base leading-snug text-slate-600 md:justify-self-end md:text-right lg:text-2xl">
+                    Kami membangun kolaborasi dengan pelaku pelayaran dan logistik
+                    untuk memperlancar perjalanan kargo dari pelabuhan ke tujuan akhir.
+                </p>
+            </header>
 
-                <div class="mt-9" data-reveal="image">
-                    <x-loop-strip :items="$partners" label="Contoh logo mitra" :partners="true" class="rounded-2xl border border-[#075056]/10 bg-[#E4EEF0]/45 text-[#075056]" />
-                    <p class="mt-3 text-xs text-slate-500">Nama dan logo mitra di atas adalah ilustrasi.</p>
-                </div>
+            <div class="mt-16 space-y-4 md:mt-24 md:space-y-7 lg:mt-44" data-reveal="image">
+                @foreach ($partnerRows as $partners)
+                    <x-loop-strip
+                        :items="$partners"
+                        label="Contoh logo mitra, baris {{ $loop->iteration }}"
+                        :partners="true"
+                        :class="$loop->even ? 'loop-strip--reverse' : ''"
+                    />
+                @endforeach
             </div>
+
+            <p class="mx-auto mt-6 max-w-7xl px-5 text-xs text-slate-500 md:px-10">
+                Nama dan logo mitra di atas adalah ilustrasi.
+            </p>
         </section>
 
         {{-- SERVICES --}}
@@ -360,41 +380,20 @@
                     </p>
                 </div>
 
-                <figure class="my-10 overflow-hidden rounded-3xl border border-[#075056]/15 bg-white">
-                    <div class="grid gap-px bg-[#075056]/15 md:grid-cols-[3fr_2fr]">
-                        <div class="relative bg-[#E7F1F2]">
-                            <img
-                                src="{{ asset('images/map-indonesia.webp') }}"
-                                width="1360"
-                                height="650"
-                                loading="lazy"
-                                alt="Peta Indonesia dengan penanda wilayah layanan di Jawa Timur"
-                                class="h-full w-full object-contain"
-                            >
-                            <span class="absolute left-3 top-3 rounded-lg bg-white/90 px-2.5 py-1.5 text-xs font-semibold text-[#075056] sm:left-5 sm:top-5">
-                                Indonesia
-                            </span>
-                        </div>
+                <figure class="my-9 lg:my-12" data-reveal="image">
+                    <img
+                        src="{{ asset('images/map-indonesia.webp') }}"
+                        width="1520"
+                        height="577"
+                        loading="lazy"
+                        alt="Peta Indonesia dengan batas provinsi dan sorotan hijau pada Jawa Timur"
+                        class="h-auto w-full"
+                    >
 
-                        <div class="relative bg-[#E7F1F2]">
-                            <img
-                                src="{{ asset('images/map-east-java.webp') }}"
-                                width="920"
-                                height="550"
-                                loading="lazy"
-                                alt="Pembesaran Jawa Timur dengan tiga penanda hijau di Gresik, Surabaya, dan Probolinggo"
-                                class="h-full w-full object-contain"
-                            >
-                            <span class="absolute left-3 top-3 rounded-lg bg-[#075056] px-2.5 py-1.5 text-xs font-semibold text-white sm:left-5 sm:top-5">
-                                Jawa Timur
-                            </span>
-                        </div>
-                    </div>
-
-                    <figcaption class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 text-xs text-slate-600">
+                    <figcaption class="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-slate-600">
                         <span class="inline-flex items-center gap-2">
                             <span class="size-2.5 rounded-full bg-[#075056]" aria-hidden="true"></span>
-                            Kota layanan Phalamas
+                            Jawa Timur · Wilayah layanan Phalamas
                         </span>
 
                         <a href="https://www.naturalearthdata.com/" class="underline decoration-slate-400 underline-offset-3 hover:text-[#075056]">

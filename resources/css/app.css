@@ -5,6 +5,7 @@
 
 @theme {
     --font-sans: 'Stack Sans Text', ui-sans-serif, system-ui, sans-serif;
+    --font-heading: 'Stack Sans Notch', var(--font-sans);
 }
 
 @font-face {
@@ -15,8 +16,8 @@
     font-display: swap;
 }
 
-.home-hero-heading {
-    font-family: 'Stack Sans Notch', var(--font-sans);
+.company-site :where(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-heading);
 }
 
 .legal-contact-rings {
@@ -37,8 +38,13 @@
 }
 
 .loop-strip--partners {
-    --loop-duration: 36s;
-    padding-block: 1.25rem;
+    --loop-duration: 44s;
+    --partner-gap: clamp(1.75rem, 4.5vw, 4.5rem);
+    padding: 0;
+}
+
+.loop-strip--reverse {
+    --loop-duration: 52s;
 }
 
 .loop-strip__viewport {
@@ -74,13 +80,11 @@
     white-space: nowrap;
 }
 
-.loop-strip--partners .loop-strip__item {
-    gap: 0.625rem;
-    border: 1px solid #07505622;
-    border-radius: 0.875rem;
-    background: #fff;
-    padding: 0.9rem 0.75rem;
-    font-size: 0.95rem;
+.loop-strip__item.partner-wordmark {
+    gap: 0.55rem;
+    font-size: clamp(1.05rem, 2vw, 1.8rem);
+    font-weight: 700;
+    line-height: 1.1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -94,6 +98,14 @@
         display: flex;
         width: max-content;
         animation: strip-scroll var(--loop-duration) linear infinite;
+    }
+
+    .loop-strip--partners .loop-strip__viewport {
+        mask-image: none;
+    }
+
+    .loop-strip--reverse .loop-strip__track {
+        animation-direction: reverse;
     }
 
     .loop-strip__list,
@@ -120,6 +132,11 @@
             animation-play-state: paused;
         }
     }
+}
+
+.loop-strip--partners .loop-strip__list {
+    gap: 1.25rem var(--partner-gap);
+    padding-inline: calc(var(--partner-gap) / 2);
 }
 
 @keyframes strip-scroll {

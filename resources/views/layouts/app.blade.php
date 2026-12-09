@@ -18,7 +18,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="flex min-h-screen flex-col bg-white font-sans text-[#16232A] antialiased">
+<body class="company-site flex min-h-screen flex-col bg-white font-sans text-[#16232A] antialiased">
     <x-navbar />
 
     <main id="main-content" class="w-full flex-1">
