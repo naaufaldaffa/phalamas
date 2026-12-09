@@ -38,16 +38,6 @@
         ],
     ];
 
-    $news = [
-        'Solusi logistik terintegrasi untuk perjalanan kargo Anda',
-        'Keselamatan dalam setiap proses bongkar muat',
-        'Menghubungkan kebutuhan logistik di Jawa Timur',
-        'Memahami penanganan berbagai jenis kargo',
-    ];
-
-    // Foto sementara. Bisa diganti dengan foto perusahaan nanti.
-    $heroPhoto = 'https://images.unsplash.com/photo-1494412574643-35d324698d15?auto=format&fit=crop&w=2000&q=80';
-
     $aboutPhoto = 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80';
 @endphp
 
@@ -377,39 +367,48 @@
                     </p>
                 </div>
 
-                {{-- Ilustrasi peta, bukan titik alamat kantor yang presisi. --}}
-                <svg
-                    class="my-12 w-full"
-                    viewBox="0 0 1000 330"
-                    role="img"
-                    aria-labelledby="map-title"
-                >
-                    <title id="map-title">
-                        Ilustrasi Indonesia dan jangkauan layanan di Jawa Timur
-                    </title>
+                <figure class="my-10 overflow-hidden rounded-3xl border border-[#075056]/15 bg-white">
+                    <div class="grid gap-px bg-[#075056]/15 md:grid-cols-[3fr_2fr]">
+                        <div class="relative bg-[#E7F1F2]">
+                            <img
+                                src="{{ asset('images/map-indonesia.webp') }}"
+                                width="1360"
+                                height="650"
+                                loading="lazy"
+                                alt="Peta Indonesia dengan penanda wilayah layanan di Jawa Timur"
+                                class="h-full w-full object-contain"
+                            >
+                            <span class="absolute left-3 top-3 rounded-lg bg-white/90 px-2.5 py-1.5 text-xs font-semibold text-[#075056] sm:left-5 sm:top-5">
+                                Indonesia
+                            </span>
+                        </div>
 
-                    <g fill="#E4EEF0" stroke="white" stroke-width="3">
-                        <path d="m65 45 42 20 37 44 20 47 48 52-21 20-42-31-26-48-35-42Z"/>
-                        <path d="m305 63 69-26 68 10 8 41-19 56-54 19-56-36Z"/>
-                        <path d="m490 90 42-28 21 19-23 40 36 26-5 23-36-26-19 43-24-11 20-49Z"/>
-                        <path d="m680 89 49-17 28 21 39 6 56-8 37 37-7 42-52 4-47-26-39 9-42-24Z"/>
-                        <path d="m245 235 75 14 47 5 70 18 20 19-42 3-51-18-65-10-41-12Z"/>
-                        <path d="m473 291 25 6 14-5 13 9-26 10-29-6Z"/>
-                        <path d="m544 300 31-2 23 10-18 7-35-4Z"/>
-                        <path d="m619 289 30-8 16 10-25 12Z"/>
-                    </g>
+                        <div class="relative bg-[#E7F1F2]">
+                            <img
+                                src="{{ asset('images/map-east-java.webp') }}"
+                                width="920"
+                                height="550"
+                                loading="lazy"
+                                alt="Pembesaran Jawa Timur dengan tiga penanda hijau di Gresik, Surabaya, dan Probolinggo"
+                                class="h-full w-full object-contain"
+                            >
+                            <span class="absolute left-3 top-3 rounded-lg bg-[#075056] px-2.5 py-1.5 text-xs font-semibold text-white sm:left-5 sm:top-5">
+                                Jawa Timur
+                            </span>
+                        </div>
+                    </div>
 
-                    <path
-                        d="m364 254 73 18 20 19-42 3-51-18Z"
-                        fill="#075056"
-                    />
+                    <figcaption class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 py-3 text-xs text-slate-600">
+                        <span class="inline-flex items-center gap-2">
+                            <span class="size-2.5 rounded-full bg-[#075056]" aria-hidden="true"></span>
+                            Kota layanan Phalamas
+                        </span>
 
-                    <g fill="#FF5B04" stroke="white" stroke-width="3">
-                        <circle cx="391" cy="263" r="8"/>
-                        <circle cx="411" cy="271" r="8"/>
-                        <circle cx="434" cy="278" r="8"/>
-                    </g>
-                </svg>
+                        <a href="https://www.naturalearthdata.com/" class="underline decoration-slate-400 underline-offset-3 hover:text-[#075056]">
+                            Data peta: Natural Earth
+                        </a>
+                    </figcaption>
+                </figure>
 
                 <div class="grid gap-4 md:grid-cols-3">
                     @foreach (['Probolinggo', 'Gresik', 'Surabaya'] as $city)
@@ -455,55 +454,28 @@
             class="scroll-mt-28 bg-slate-50 pb-20 lg:pb-28"
         >
             <div class="mx-auto w-full max-w-7xl px-5 md:px-10">
-                <span class="mb-5 inline-block rounded-full border border-[#075056]/40 px-3 py-1 text-[11px] uppercase tracking-wider text-[#075056]">
-                    From our journal
-                </span>
+                <div class="mb-9 flex flex-wrap items-end justify-between gap-5">
+                    <h2 class="text-4xl leading-tight tracking-tight md:text-5xl">
+                        Latest <strong>News</strong>
+                    </h2>
 
-                <h2 class="mb-12 text-4xl leading-tight tracking-tight md:text-5xl">
-                    Latest <strong>News</strong>
-                </h2>
+                    <a
+                        href="{{ route('company.news') }}"
+                        class="inline-flex min-h-11 items-center gap-3 rounded-full border border-[#075056]/25 px-5 py-2.5 text-sm font-semibold text-[#075056] transition hover:border-[#075056] hover:bg-[#E4EEF0] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#075056]"
+                    >
+                        Lihat semua berita
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
 
-                <div class="grid items-start gap-5 lg:grid-cols-2">
-                    @foreach ($news as $title)
-                        <article class="group rounded-2xl bg-white p-4 {{ $loop->first ? 'lg:row-span-3' : 'sm:grid sm:grid-cols-[140px_1fr] sm:gap-5' }}">
-                            <div class="overflow-hidden rounded-xl">
-                                <img
-                                    src="{{ $heroPhoto }}"
-                                    alt="Kapal dan aktivitas pelabuhan, foto ilustrasi"
-                                    loading="lazy"
-                                    class="w-full object-cover transition duration-300 motion-safe:group-hover:scale-105 motion-reduce:transition-none {{ $loop->first ? 'h-64' : 'h-44 sm:h-full sm:min-h-36' }}"
-                                >
-                            </div>
-
-                            <div class="p-3">
-                                <p class="mb-3 text-[10px] text-slate-500">
-                                    Kabar logistik
-                                </p>
-
-                                <h3 class="font-semibold leading-relaxed {{ $loop->first ? 'text-xl' : 'text-sm' }}">
-                                    {{ $title }}
-                                </h3>
-
-                                <p class="mt-3 text-xs leading-relaxed text-slate-600">
-                                    Informasi dan wawasan seputar layanan
-                                    maritim serta perjalanan kargo.
-                                </p>
-
-                                <details class="mt-4">
-                                    <summary class="cursor-pointer text-xs font-semibold text-[#075056]">
-                                        Read more
-                                    </summary>
-
-                                    <p class="mt-3 border-t border-slate-100 pt-3 text-xs leading-relaxed text-slate-600">
-                                        Perencanaan yang tepat membantu
-                                        menghubungkan setiap tahap pengiriman,
-                                        mulai dari penerimaan kargo hingga
-                                        distribusi ke tujuan akhir.
-                                    </p>
-                                </details>
-                            </div>
-                        </article>
-                    @endforeach
+                <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                    @forelse ($latestArticles as $article)
+                        <x-news-card :article="$article" />
+                    @empty
+                        <p class="col-span-full rounded-2xl border border-dashed border-[#075056]/25 bg-white px-6 py-10 text-center text-sm text-slate-600">
+                            Belum ada berita terbaru.
+                        </p>
+                    @endforelse
                 </div>
             </div>
         </section>
@@ -514,64 +486,43 @@
             class="scroll-mt-28 bg-[linear-gradient(to_bottom,#f8fafc_50%,#16232A_50%)] pt-8"
         >
             <div class="mx-auto w-full max-w-7xl px-5 md:px-10">
-                <div class="relative isolate overflow-hidden rounded-3xl bg-linear-to-r from-[#075056] to-[#16232A] px-7 py-14 text-white md:px-14">
-                    <div class="relative z-10 max-w-xl">
-                        <p class="text-xs tracking-wider">
-                            PT. PHALAMAS WIRAMUSTI
-                        </p>
-
-                        <h2 class="mt-4 text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
+                <div class="grid overflow-hidden rounded-3xl bg-[#075056] text-white lg:grid-cols-2">
+                    <div class="self-center px-7 py-10 sm:p-12 lg:p-14">
+                        <h2 class="text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
                             Let's get in touch.
                         </h2>
 
-                        <p class="mt-5 text-sm leading-7 text-white/80">
-                            Every great partnership starts with a conversation.<br>
+                        <p class="mt-5 max-w-md text-sm leading-7 text-white/85">
                             Mari bicarakan kebutuhan logistik bisnis Anda.
                         </p>
 
                         <div class="mt-8 flex flex-wrap gap-3">
                             <a
-                                href="#contact-info"
-                                class="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#E4EEF0] px-6 py-3 text-sm font-semibold text-[#075056] transition hover:bg-white motion-safe:hover:-translate-y-0.5"
+                                href="https://wa.me/6285312230433"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="inline-flex min-h-12 items-center justify-center rounded-xl bg-[#E4EEF0] px-6 py-3 text-sm font-semibold text-[#075056] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                             >
-                                Get in touch
+                                Hubungi via WhatsApp
                             </a>
 
                             <a
-                                href="#services"
-                                class="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/50 px-6 py-3 text-sm font-semibold transition hover:bg-white/10"
+                                href="{{ route('company.services') }}"
+                                class="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/50 px-6 py-3 text-sm font-semibold transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                             >
-                                Our services
+                                Lihat layanan
                             </a>
                         </div>
                     </div>
 
-                    <svg
-                        class="absolute -right-4 bottom-0 hidden h-full w-2/5 text-white/10 lg:block"
-                        viewBox="0 0 300 250"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="3"
-                        aria-hidden="true"
+                    <img
+                        src="{{ asset('images/cargo-ship.webp') }}"
+                        width="1200"
+                        height="800"
+                        loading="lazy"
+                        alt="Ilustrasi kapal kargo melaju di laut"
+                        class="h-56 w-full object-cover sm:h-72 lg:h-full"
                     >
-                        <path d="m20 145 130-35 130 35-40 65H60l-40-65ZM70 130V70h160v60M120 70V35h60v35M150 110v90M20 225q30-20 60 0t60 0 60 0 60 0"/>
-                    </svg>
-
-                    <div
-                        id="contact-info"
-                        class="relative z-10 mt-9 scroll-mt-28 border-t border-white/20 pt-5 text-sm"
-                    >
-                        <p>
-                            Temukan jangkauan layanan kami di Jawa Timur.
-                        </p>
-
-                        <a
-                            href="#locations"
-                            class="mt-2 inline-block underline underline-offset-4"
-                        >
-                            Lihat lokasi layanan
-                        </a>
-                    </div>
                 </div>
             </div>
         </section>

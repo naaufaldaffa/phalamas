@@ -14,12 +14,16 @@
 >
     <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 md:px-8">
         <a
-            href="#home"
-            class="flex items-center gap-2 text-sm font-semibold"
+            href="{{ route('company.home') }}"
+            class="flex items-center gap-3 rounded-xl text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             aria-label="Phalamas Wiramusti, beranda"
         >
-            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-white font-bold text-[#075056]">
-                P
+            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#E4EEF0] text-[#075056]">
+                <svg viewBox="0 0 32 32" class="size-7" fill="none" aria-hidden="true">
+                    <path d="M6 16h20l-4 7H10l-4-7Z" fill="currentColor"/>
+                    <path d="M9 15v-4h6v4m2 0v-4h6v4m-8-6V5h5v4M6 26c2.2 0 2.2-1 4.4-1s2.2 1 4.4 1 2.2-1 4.4-1 2.2 1 4.4 1H26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16.5 7h2" stroke="#FF5B04" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
             </span>
 
             <span>Phalamas Wiramusti</span>
@@ -41,7 +45,7 @@
         </nav>
 
         <a
-            href="#contact"
+            href="{{ route('company.home') }}#contact"
             class="hidden min-h-12 items-center justify-center gap-5 rounded-full bg-[#E4EEF0] px-6 py-3 text-sm font-semibold text-[#075056] transition hover:bg-white motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none lg:inline-flex"
         >
             Get Connected
@@ -103,17 +107,18 @@
         aria-label="Navigasi seluler"
         hidden
     >
-        @foreach ($menus as $id => $name)
+        @foreach ($menus as $routeName => $label)
             <a
-                href="#{{ $id }}"
-                class="block rounded-full px-4 py-2 text-xs text-white/70 transition hover:bg-white/10 hover:text-white"
+                href="{{ route($routeName) }}"
+                class="block rounded-full px-4 py-2 text-xs transition hover:bg-white/10 hover:text-white {{ request()->routeIs($routeName) ? 'bg-white/10 text-white' : 'text-white/70' }}"
+                @if (request()->routeIs($routeName)) aria-current="page" @endif
             >
-                {{ $name }}
+                {{ $label }}
             </a>
         @endforeach
 
         <a
-            href="#contact"
+            href="{{ route('company.home') }}#contact"
             class="block rounded-full px-4 py-2 text-xs text-white/70 transition hover:bg-white/10 hover:text-white"
         >
             Get Connected

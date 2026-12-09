@@ -27,8 +27,8 @@ class NewsController extends Controller
         if ($q !== '') {
             $query->where(function (Builder $query) use ($q): void {
                 $query
-                    ->where('name', 'like', '%' . $q . '%')
-                    ->orWhere('content', 'like', '%' . $q . '%');
+                    ->where('name', 'like', '%'.$q.'%')
+                    ->orWhere('content', 'like', '%'.$q.'%');
             });
         }
 
@@ -42,8 +42,7 @@ class NewsController extends Controller
         }
 
         $articles = $query
-            ->latest('created_at')
-            ->orderByDesc('id')
+            ->newestFirst()
             ->paginate(9)
             ->withQueryString();
 
@@ -53,8 +52,7 @@ class NewsController extends Controller
 
         $featured = ArticleNews::query()
             ->with('category')
-            ->latest('created_at')
-            ->orderByDesc('id')
+            ->newestFirst()
             ->limit(5)
             ->get();
 

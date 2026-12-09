@@ -9,21 +9,25 @@
                 'Stevedoring',
                 'Pemindahan muatan dari palka kapal ke dermaga atau sebaliknya menggunakan crane kapal maupun crane darat, dengan penataan muatan yang memperhatikan stabilitas kapal.',
                 'Kapal ↔ Dermaga',
+                'M3 10h18l-2-3H5l-2 3Zm5 0v11m-4 0h8m5-11v4a2 2 0 1 1-2 2M5 7l3-4 11 4M3 21h18',
             ],
             [
                 'Cargodoring',
                 'Pemindahan muatan dari dermaga ke gudang atau lapangan penumpukan di dalam pelabuhan. Penataan dilakukan secara sistematis untuk memudahkan identifikasi dan mencegah kerusakan.',
                 'Dermaga ↔ Area penumpukan',
+                'M3 9l9-5 9 5v11H3V9Zm4 11v-8h10v8M7 16h10m-5-4v8',
             ],
             [
                 'Receiving & Delivery',
                 'Penerimaan kargo darat sebelum proses pemuatan, serta penyerahan muatan dari gudang atau lapangan kepada pemilik barang melalui angkutan lanjutan.',
                 'Penerimaan ↔ Penyerahan',
+                'm3 7 9-4 9 4-9 4-9-4Zm0 0v10l9 4 9-4V7M12 11v10M7.5 5l9 4',
             ],
             [
                 'Distribusi Kargo Darat',
                 'Pengangkutan lanjutan dari pelabuhan menuju fasilitas produksi, gudang, atau pabrik dengan pengawasan operasional yang terintegrasi.',
                 'Pelabuhan → Tujuan darat',
+                'M6 17H3V5h12v12m0-8h4l3 4v4h-2m-10 0h6m-1-4h7M10 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm10 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
             ],
         ];
 
@@ -156,23 +160,25 @@
             </div>
 
             <div class="mt-9 grid gap-5 md:grid-cols-2">
-                @foreach ($services as [$title, $description, $flow])
+                @foreach ($services as [$title, $description, $flow, $iconPath])
                     <article
-                        class="group flex flex-col rounded-3xl border border-[#16232A]/10 bg-[#E4EEF0]/25 p-7 transition duration-300 hover:border-[#075056]/40 hover:bg-[#E4EEF0] md:p-9"
+                        class="flex flex-col rounded-3xl border border-[#16232A]/10 bg-[#E4EEF0]/25 p-7 transition duration-300 hover:border-[#075056]/40 hover:bg-[#E4EEF0] md:p-9"
                         data-reveal
                     >
-                        <div class="flex items-center justify-between gap-4">
-                            <span class="flex size-12 items-center justify-center rounded-2xl bg-[#FF5B04]/10 font-semibold text-[#FF5B04]">
-                                0{{ $loop->iteration }}
-                            </span>
-
-                            <span
+                        <span class="grid size-14 place-items-center rounded-2xl bg-[#075056]/10 text-[#075056]">
+                            <svg
+                                class="size-7"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
                                 aria-hidden="true"
-                                class="text-2xl text-[#075056] transition motion-safe:group-hover:translate-x-1"
                             >
-                                →
-                            </span>
-                        </div>
+                                <path d="{{ $iconPath }}" />
+                            </svg>
+                        </span>
 
                         <h3 class="mt-6 text-2xl font-semibold">
                             {{ $title }}
@@ -218,35 +224,41 @@
         </section>
 
         {{-- KONTAK --}}
-        <section class="mx-auto mt-16 max-w-7xl px-5 md:px-10" data-reveal>
-            <div class="grid items-center gap-8 rounded-3xl bg-[#E4EEF0] p-8 md:p-12 lg:grid-cols-2">
-                <div>
-                    <h2 class="text-3xl font-semibold">
-                        Siap merencanakan pergerakan kargo Anda?
+        <section class="mx-auto mt-16 max-w-7xl px-5 md:px-10" aria-labelledby="services-contact-title" data-reveal>
+            <div class="grid overflow-hidden rounded-3xl bg-[#16232A] text-white lg:grid-cols-[6fr_5fr]">
+                <div class="self-center p-7 sm:p-12 lg:p-14">
+                    <h2 id="services-contact-title" class="max-w-xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+                        Rencanakan penanganan kargo bersama tim Phalamas.
                     </h2>
 
-                    <p class="mt-4 leading-relaxed text-[#16232A]/70">
-                        Sampaikan jenis muatan, lokasi pelabuhan, dan
-                        rencana jadwal. Tim kami akan membantu membahas
-                        kebutuhan operasionalnya.
+                    <p class="mt-5 max-w-md leading-relaxed text-white/80">
+                        Sampaikan jenis muatan, pelabuhan, dan jadwal pengiriman.
+                        Tim kami akan membantu menentukan layanan yang sesuai.
                     </p>
-                </div>
 
-                <div class="lg:text-right">
                     <a
                         href="https://wa.me/6285312230433"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex items-center gap-3 rounded-full bg-[#075056] px-7 py-4 font-semibold text-white transition hover:bg-[#16232A]"
+                        class="mt-8 inline-flex min-h-12 items-center gap-3 rounded-xl bg-[#E4EEF0] px-5 py-3 text-sm font-semibold text-[#075056] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                     >
-                        Hubungi tim Phalamas
+                        Hubungi via WhatsApp
                         <span aria-hidden="true">→</span>
                     </a>
 
-                    <p class="mt-3 text-sm text-[#16232A]/60">
-                        WhatsApp: 0853 1223 0433
+                    <p class="mt-3 text-sm text-white/70">
+                        0853 1223 0433
                     </p>
                 </div>
+
+                <img
+                    src="{{ asset('images/port-operations.webp') }}"
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                    alt="Ilustrasi bongkar muat peti kemas di terminal pelabuhan"
+                    class="h-56 w-full object-cover sm:h-72 lg:h-full"
+                >
             </div>
         </section>
     </div>
