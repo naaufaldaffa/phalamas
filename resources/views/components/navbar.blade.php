@@ -18,13 +18,7 @@
             class="flex items-center gap-3 rounded-xl text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             aria-label="Phalamas Wiramusti, beranda"
         >
-            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#E4EEF0] text-[#075056]">
-                <svg viewBox="0 0 32 32" class="size-7" fill="none" aria-hidden="true">
-                    <path d="M6 16h20l-4 7H10l-4-7Z" fill="currentColor"/>
-                    <path d="M9 15v-4h6v4m2 0v-4h6v4m-8-6V5h5v4M6 26c2.2 0 2.2-1 4.4-1s2.2 1 4.4 1 2.2-1 4.4-1 2.2 1 4.4 1H26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M16.5 7h2" stroke="#FF5B04" stroke-width="1.5" stroke-linecap="round"/>
-                </svg>
-            </span>
+            <img src="{{ asset('images/phalamas-mark.svg') }}" width="40" height="40" alt="" class="size-10 shrink-0">
 
             <span>Phalamas Wiramusti</span>
         </a>

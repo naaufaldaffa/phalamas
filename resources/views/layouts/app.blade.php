@@ -7,6 +7,9 @@
 
     <title>@yield('title', 'Phalamas Wiramusti')</title>
 
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="16x16 32x32 48x48">
+    <link rel="icon" href="{{ asset('images/phalamas-mark.svg') }}" type="image/svg+xml" sizes="any">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
