@@ -1,0 +1,20 @@
+{
+	admin off
+	auto_https off
+	frankenphp
+}
+
+:{$PORT:8080} {
+	root * /app/public
+	encode zstd gzip
+
+	handle /storage/* {
+		@scripts path_regexp (?i)[.](php[0-9]*|phtml|phar)(/|$)
+		respond @scripts 404
+		file_server
+	}
+
+	handle {
+		php_server
+	}
+}

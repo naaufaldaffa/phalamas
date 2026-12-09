@@ -54,6 +54,11 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    'filament_admin_emails' => array_filter(array_map(
+        static fn (string $email): string => strtolower(trim($email)),
+        explode(',', (string) env('FILAMENT_ADMIN_EMAILS', '')),
+    )),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone
