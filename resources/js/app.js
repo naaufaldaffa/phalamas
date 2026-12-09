@@ -1,4 +1,5 @@
 import './news-slider';
+import { initEntranceAnimations, initServiceStrip } from './motion';
 
 (() => {
     const init = () => {
@@ -98,60 +99,8 @@ import './news-slider';
             });
         }
 
-        // ANIMASI SAAT SCROLL
-        const revealElements = [
-            ...document.querySelectorAll('[data-reveal]'),
-        ];
-
-        const reducedMotion = window.matchMedia(
-            '(prefers-reduced-motion: reduce)'
-        );
-
-        if (
-            !reducedMotion.matches &&
-            'IntersectionObserver' in window
-        ) {
-            const reveal = (element) => {
-                element.classList.remove('opacity-0', 'translate-y-5');
-            };
-
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(({ target, isIntersecting }) => {
-                    if (!isIntersecting) return;
-
-                    reveal(target);
-                    observer.unobserve(target);
-                });
-            }, {
-                threshold: 0.08,
-            });
-
-            revealElements.forEach((element) => {
-                if (
-                    element.getBoundingClientRect().top <
-                    window.innerHeight
-                ) {
-                    return;
-                }
-
-                element.classList.add(
-                    'motion-safe:transition',
-                    'motion-safe:duration-700',
-                    'motion-safe:ease-out',
-                    'opacity-0',
-                    'translate-y-5'
-                );
-
-                observer.observe(element);
-            });
-
-            reducedMotion.addEventListener('change', (event) => {
-                if (!event.matches) return;
-
-                observer.disconnect();
-                revealElements.forEach(reveal);
-            });
-        }
+        initEntranceAnimations();
+        initServiceStrip();
 
         // SLIDER NEWS
         document.querySelectorAll('[data-news-slider]')

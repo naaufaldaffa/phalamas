@@ -6,3 +6,99 @@
 @theme {
     --font-sans: 'Stack Sans Text', ui-sans-serif, system-ui, sans-serif;
 }
+
+.legal-contact-rings {
+    background-image: radial-gradient(
+        circle at 100% 50%,
+        #fff1e8 0 14%,
+        #ffe1ce 14% 26%,
+        #ffc39f 26% 38%,
+        #ffa672 38% 50%,
+        #ff8545 50% 63%,
+        transparent 63%
+    );
+}
+
+.service-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 1rem;
+}
+
+.service-strip__viewport {
+    flex: 1;
+    min-width: 0;
+}
+
+.service-strip__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 1.25rem;
+    padding: 0.5rem 0;
+}
+
+.service-strip__list[aria-hidden],
+.service-strip__toggle,
+.service-strip__item > span {
+    display: none;
+}
+
+.service-strip__item {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .service-strip[data-motion-ready] .service-strip__viewport {
+        container-type: inline-size;
+        overflow: hidden;
+        mask-image: linear-gradient(to right, transparent, black 1.5rem, black calc(100% - 1.5rem), transparent);
+    }
+
+    .service-strip[data-motion-ready] .service-strip__track {
+        display: flex;
+        width: max-content;
+        animation: service-strip-scroll 28s linear infinite;
+    }
+
+    .service-strip[data-motion-ready] .service-strip__list {
+        display: flex;
+        flex: none;
+        min-width: 100cqw;
+        flex-wrap: nowrap;
+        justify-content: space-around;
+        gap: 2rem;
+        padding-inline: 1rem;
+    }
+
+    .service-strip[data-motion-ready] .service-strip__toggle {
+        display: inline-flex;
+    }
+
+    .service-strip[data-motion-ready] .service-strip__item > span {
+        display: inline;
+    }
+
+    .service-strip[data-paused] .service-strip__track {
+        animation-play-state: paused;
+    }
+
+    @media (hover: hover) {
+        .service-strip__viewport:hover .service-strip__track {
+            animation-play-state: paused;
+        }
+    }
+}
+
+@keyframes service-strip-scroll {
+    to {
+        transform: translateX(-50%);
+    }
+}

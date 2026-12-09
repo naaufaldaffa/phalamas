@@ -98,7 +98,7 @@
         </section>
 
         {{-- DOKUMEN --}}
-        <section class="mx-auto mt-20 max-w-7xl px-5 md:px-10">
+        <section id="dokumen-perusahaan" class="mx-auto mt-20 max-w-7xl scroll-mt-28 px-5 md:px-10">
             <h2 class="text-3xl font-semibold" data-reveal>
                 Dokumen perusahaan
             </h2>
@@ -190,36 +190,43 @@
         </section>
 
         {{-- KONTAK --}}
-        <section class="mx-auto mt-16 max-w-7xl px-5 md:px-10" data-reveal>
-            <div class="grid items-center gap-8 rounded-3xl bg-[#16232A] p-8 text-white md:p-12 lg:grid-cols-2">
-                <div>
-                    <p class="text-sm font-semibold uppercase tracking-widest text-[#FF5B04]">
-                        Administrasi kerja sama
-                    </p>
+        <section class="mx-auto mt-16 max-w-7xl px-5 md:px-10" aria-labelledby="legal-contact-title" data-reveal>
+            <div class="relative isolate overflow-hidden rounded-3xl bg-[#FF5B04] px-6 py-10 text-[#16232A] ring-1 ring-[#16232A]/5 sm:p-12 lg:px-16 lg:py-20">
+                <div class="legal-contact-rings pointer-events-none absolute inset-y-0 right-0 -z-10 w-1/2 opacity-30 lg:opacity-100" aria-hidden="true"></div>
 
-                    <h2 class="mt-4 text-3xl font-semibold">
-                        Butuh informasi legalitas perusahaan?
+                <div class="max-w-lg lg:w-1/2">
+                    <h2 id="legal-contact-title" class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+                        Butuh dokumen legalitas Phalamas?
                     </h2>
 
-                    <p class="mt-4 leading-relaxed text-white/70">
-                        Sampaikan kebutuhan dokumen kepada tim Phalamas
-                        melalui kontak resmi perusahaan.
+                    <p class="mt-4 max-w-md font-medium leading-relaxed">
+                        Hubungi tim kami untuk menanyakan dokumen perizinan
+                        dan kelengkapan administrasi kerja sama.
                     </p>
-                </div>
 
-                <div class="lg:text-right">
-                    <a
-                        href="https://wa.me/6285312230433"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="inline-flex rounded-full bg-[#FF5B04] px-7 py-4 font-semibold text-white transition hover:bg-white hover:text-[#075056]"
-                    >
-                        Hubungi tim Phalamas
-                    </a>
+                    <div class="mt-7 flex flex-wrap gap-3">
+                        <a
+                            href="https://wa.me/6285312230433?text={{ rawurlencode('Halo tim Phalamas, saya ingin menanyakan dokumen legalitas untuk kerja sama.') }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#16232A] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#075056] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16232A]"
+                        >
+                            Hubungi via WhatsApp
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M7 17 17 7M7 7h10v10" />
+                            </svg>
+                        </a>
 
-                    <p class="mt-3 text-sm text-white/65">
-                        0853 1223 0433
-                    </p>
+                        <a
+                            href="#dokumen-perusahaan"
+                            class="inline-flex min-h-12 items-center gap-3 rounded-full border border-[#16232A] bg-[#FF5B04] px-5 py-3 text-sm font-semibold transition-colors hover:bg-[#16232A] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16232A]"
+                        >
+                            Lihat daftar dokumen
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 19V5m-6 6 6-6 6 6" />
+                            </svg>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>

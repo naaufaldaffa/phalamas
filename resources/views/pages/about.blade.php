@@ -14,18 +14,22 @@
         $values = [
             [
                 'Keselamatan',
+                'M12 22s7-3 7-10V5l-7-3-7 3v7c0 7 7 10 7 10Z M9 12l2 2 4-4',
                 'Melindungi tenaga kerja, muatan, dan lingkungan maritim melalui SOP, alat pelindung diri, serta pengarahan sebelum bekerja.',
             ],
             [
                 'Integritas',
+                'M8 3h8l4 4v14H4V3h4Zm8 0v5h4M8 12h8m-8 4h5',
                 'Menjaga transparansi, kepatuhan hukum, dan komitmen terhadap setiap kesepakatan kerja.',
             ],
             [
                 'Kecepatan & Ketepatan',
+                'M14 2 5 13h6l-1 9 9-11h-6l1-9Z',
                 'Mengatur pergerakan kargo secara terencana untuk mendukung efisiensi waktu dan penanganan yang tepat.',
             ],
             [
                 'Kemitraan',
+                'M3 9V6l4-2 4 3m10 2V6l-4-2-5 3-3 3a2 2 0 0 0 3 2l2-2 6 5-5 5-8-5-4-2V9m18 0v4l-2 2m-8 1 4 3',
                 'Membangun hubungan jangka panjang dengan pemilik barang, perusahaan pelayaran, dan pemangku kepentingan pelabuhan.',
             ],
         ];
@@ -125,82 +129,104 @@
         </section>
 
         {{-- VISI DAN MISI --}}
-        <section
-            class="mx-auto mt-16 grid max-w-7xl gap-6 px-5 md:px-10 lg:grid-cols-2"
-            data-reveal
-        >
-            <div class="rounded-3xl bg-[#075056] p-8 text-white md:p-10">
-                <p class="text-sm font-medium uppercase tracking-widest text-white/70">
-                    Visi kami
+        <section id="visi-misi" class="mx-auto mt-20 max-w-7xl scroll-mt-28 px-5 md:px-10" aria-labelledby="vision-mission-title">
+            <header class="grid items-end gap-4 lg:grid-cols-[1.15fr_1fr] lg:gap-12" data-reveal>
+                <h2 id="vision-mission-title" class="text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
+                    Visi dan misi Phalamas
+                </h2>
+
+                <p class="max-w-lg leading-relaxed text-[#16232A]/75">
+                    Kami berupaya memperlancar arus kargo di pelabuhan Jawa Timur
+                    dengan mengutamakan keselamatan kerja.
                 </p>
+            </header>
 
-                <h2 class="mt-5 text-xl font-medium leading-relaxed">
-                    Menjadi mitra maritim terkemuka yang diakui atas
-                    keandalan, kecepatan kerja, dan komitmen terhadap
-                    keselamatan.
-                </h2>
-            </div>
+            <div class="mt-7 grid gap-4 lg:grid-cols-[1.15fr_1fr] lg:gap-5">
+                <figure class="relative isolate flex min-h-80 items-end overflow-hidden rounded-3xl bg-[#16232A] lg:min-h-112" data-reveal>
+                    <img
+                        src="{{ asset('images/vision-mission-port.webp') }}"
+                        width="1200"
+                        height="800"
+                        loading="lazy"
+                        alt="Ilustrasi dua petugas pelabuhan meninjau rencana penanganan kargo"
+                        class="absolute inset-0 -z-20 size-full object-cover"
+                    >
+                    <div class="absolute inset-0 -z-10 bg-linear-to-t from-[#16232A] via-[#16232A]/15 to-transparent" aria-hidden="true"></div>
 
-            <div class="rounded-3xl bg-white p-8 md:p-10">
-                <h2 class="text-2xl font-semibold">
-                    Misi yang kami jalankan
-                </h2>
+                    <figcaption class="p-6 text-sm font-medium leading-relaxed text-white sm:p-8">
+                        Koordinasi lapangan untuk mendukung bongkar muat yang aman dan terencana.
+                    </figcaption>
+                </figure>
 
-                <ul class="mt-5 list-disc space-y-3 pl-5 leading-relaxed text-[#16232A]/75 marker:text-[#FF5B04]">
-                    <li>
-                        Mendorong efisiensi logistik dan mengurangi waktu
-                        sandar melalui penanganan kargo yang efektif.
-                    </li>
-                    <li>
-                        Mengutamakan K3 dengan target nihil kecelakaan kerja.
-                    </li>
-                    <li>
-                        Membangun sistem kerja yang adaptif, transparan,
-                        dan profesional.
-                    </li>
-                    <li>
-                        Memperkuat sinergi dengan otoritas dan seluruh
-                        pemangku kepentingan pelabuhan.
-                    </li>
-                </ul>
+                <div class="grid gap-4 lg:gap-5">
+                    <article class="rounded-3xl border border-[#075056]/10 bg-[#E4EEF0] p-6 sm:p-8" data-reveal>
+                        <h3 class="text-xl font-semibold tracking-tight text-[#075056]">
+                            Misi kami
+                        </h3>
+
+                        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#16232A]/80 marker:text-[#075056] sm:text-base">
+                            <li>Mendorong efisiensi logistik dan mengurangi waktu sandar melalui penanganan kargo yang efektif.</li>
+                            <li>Mengutamakan K3 dengan target nihil kecelakaan kerja.</li>
+                            <li>Membangun sistem kerja yang adaptif, transparan, dan profesional.</li>
+                            <li>Memperkuat sinergi dengan otoritas dan seluruh pemangku kepentingan pelabuhan.</li>
+                        </ul>
+                    </article>
+
+                    <article class="rounded-3xl bg-[#075056] p-6 text-white sm:p-8" data-reveal>
+                        <h3 class="text-xl font-semibold tracking-tight">
+                            Visi kami
+                        </h3>
+
+                        <p class="mt-3 leading-relaxed text-white/90">
+                            Menjadi mitra maritim terkemuka yang diakui atas keandalan,
+                            kecepatan kerja, dan komitmen terhadap keselamatan.
+                        </p>
+                    </article>
+                </div>
             </div>
         </section>
 
         {{-- NILAI PERUSAHAAN --}}
-        <section class="mx-auto mt-16 max-w-7xl px-5 md:px-10" data-reveal>
-            <div class="rounded-3xl bg-[#16232A] p-8 text-white md:p-12">
-                <div class="max-w-2xl">
-                    <p class="text-sm font-semibold uppercase tracking-widest text-[#FF5B04]">
+        <section id="nilai-utama" class="mx-auto mt-20 max-w-7xl scroll-mt-28 px-5 md:px-10" aria-labelledby="company-values-title">
+            <header class="grid items-end gap-4 lg:grid-cols-[1.15fr_1fr] lg:gap-12" data-reveal>
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-[#075056]">
                         Nilai utama
                     </p>
 
-                    <h2 class="mt-4 text-3xl font-semibold md:text-4xl">
-                        Landasan dalam setiap pekerjaan.
+                    <h2 id="company-values-title" class="mt-3 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
+                        Landasan dalam setiap pekerjaan
                     </h2>
-
-                    <p class="mt-4 leading-relaxed text-white/65">
-                        Kepercayaan dibangun melalui cara kami bekerja,
-                        berkomunikasi, dan menjaga setiap muatan.
-                    </p>
                 </div>
 
-                <div class="mt-10 grid gap-8 md:grid-cols-2">
-                    @foreach ($values as [$title, $description])
-                        <article class="border-t border-white/15 pt-6">
-                            <p class="text-sm font-semibold text-[#FF5B04]">
-                                0{{ $loop->iteration }}
-                            </p>
+                <p class="max-w-lg leading-relaxed text-[#16232A]/75">
+                    Kepercayaan dibangun melalui cara kami bekerja,
+                    berkomunikasi, dan menjaga setiap muatan.
+                </p>
+            </header>
 
-                            <h3 class="mt-3 text-xl font-semibold">
-                                {{ $title }}
-                            </h3>
+            <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                @foreach ($values as [$title, $iconPath, $description])
+                    <article
+                        class="flex flex-col rounded-2xl border border-[#075056]/40 bg-[#16232A] p-6 text-white transition-colors hover:bg-[#075056]"
+                        data-reveal
+                        data-reveal-delay="{{ $loop->index * 65 }}"
+                    >
+                        <span class="grid size-11 place-items-center rounded-xl bg-[#E4EEF0] text-[#075056]">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="{{ $iconPath }}" />
+                            </svg>
+                        </span>
 
-                            <p class="mt-3 leading-relaxed text-white/65">
-                                {{ $description }}
-                            </p>
-                        </article>
-                    @endforeach
-                </div>
+                        <h3 class="mt-5 text-lg font-semibold leading-snug">
+                            {{ $title }}
+                        </h3>
+
+                        <p class="mt-3 text-sm leading-relaxed text-white/80">
+                            {{ $description }}
+                        </p>
+                    </article>
+                @endforeach
             </div>
         </section>
     </div>

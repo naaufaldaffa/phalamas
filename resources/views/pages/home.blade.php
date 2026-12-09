@@ -38,6 +38,15 @@
         ],
     ];
 
+    $stripServices = [
+        'Global Logistics',
+        'Land Transport',
+        'Cargo Handling',
+        'Container Shipping',
+        'Port Services',
+        'Sea Freight',
+    ];
+
     $aboutPhoto = 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80';
 @endphp
 
@@ -58,7 +67,7 @@
 
             <div class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-[#16232A]/95 via-[#075056]/60 to-[#075056]/20"></div>
 
-            <div class="mx-auto w-full max-w-7xl px-5 pb-20 pt-40 md:px-10">
+            <div class="mx-auto w-full max-w-7xl px-5 pb-20 pt-40 md:px-10" data-reveal>
                 <p class="mb-7 text-xs tracking-[0.18em]">
                     <span class="mr-2 inline-block size-2 rounded-full bg-[#FF5B04]"></span>
                     PT. PHALAMAS WIRAMUSTI
@@ -102,28 +111,34 @@
         </section>
 
         {{-- STRIP LAYANAN --}}
-        <div class="bg-[#FF5B04] py-4 text-xs text-white">
-            <div class="mx-auto max-w-7xl px-5 md:px-10">
-                <div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-                    <span>Global Logistics</span>
-                    <span aria-hidden="true">✦</span>
-
-                    <span>Land Transport</span>
-                    <span aria-hidden="true">✦</span>
-
-                    <span>Cargo Handling</span>
-                    <span aria-hidden="true">✦</span>
-
-                    <span>Container Shipping</span>
-                    <span aria-hidden="true">✦</span>
-
-                    <span>Port Services</span>
-                    <span aria-hidden="true">✦</span>
-
-                    <span>Sea Freight</span>
+        <section class="service-strip bg-[#FF5B04] text-[#16232A]" aria-label="Ringkasan layanan" data-service-strip>
+            <div class="service-strip__viewport">
+                <div class="service-strip__track">
+                    @for ($copy = 0; $copy < 2; $copy++)
+                        <ul
+                            class="service-strip__list"
+                            @if ($copy > 0) aria-hidden="true" @endif
+                        >
+                            @foreach ($stripServices as $service)
+                                <li class="service-strip__item">
+                                    {{ $service }}
+                                    <span aria-hidden="true">✦</span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endfor
                 </div>
             </div>
-        </div>
+
+            <button
+                type="button"
+                class="service-strip__toggle min-h-11 items-center rounded-lg border border-[#16232A]/25 px-3 text-xs font-semibold transition-colors hover:bg-[#16232A] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+                aria-label="Jeda animasi strip layanan"
+                data-service-strip-toggle
+            >
+                Jeda
+            </button>
+        </section>
 
         {{-- ABOUT US --}}
         <section id="about" class="scroll-mt-28 bg-white py-20 lg:py-28" data-reveal>
@@ -356,7 +371,7 @@
             class="scroll-mt-28 bg-slate-50 py-20 lg:py-28"
         >
             <div class="mx-auto w-full max-w-7xl px-5 md:px-10">
-                <div class="flex flex-col justify-between gap-6 md:flex-row">
+                <div class="flex flex-col justify-between gap-6 md:flex-row" data-reveal>
                     <h2 class="text-4xl leading-tight tracking-tight md:text-5xl">
                         Our <strong>Locations</strong>
                     </h2>
@@ -454,7 +469,7 @@
             class="scroll-mt-28 bg-slate-50 pb-20 lg:pb-28"
         >
             <div class="mx-auto w-full max-w-7xl px-5 md:px-10">
-                <div class="mb-9 flex flex-wrap items-end justify-between gap-5">
+                <div class="mb-9 flex flex-wrap items-end justify-between gap-5" data-reveal>
                     <h2 class="text-4xl leading-tight tracking-tight md:text-5xl">
                         Latest <strong>News</strong>
                     </h2>
@@ -486,7 +501,7 @@
             class="scroll-mt-28 bg-[linear-gradient(to_bottom,#f8fafc_50%,#16232A_50%)] pt-8"
         >
             <div class="mx-auto w-full max-w-7xl px-5 md:px-10">
-                <div class="grid overflow-hidden rounded-3xl bg-[#075056] text-white lg:grid-cols-2">
+                <div class="grid overflow-hidden rounded-3xl bg-[#075056] text-white lg:grid-cols-2" data-reveal>
                     <div class="self-center px-7 py-10 sm:p-12 lg:p-14">
                         <h2 class="text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
                             Let's get in touch.
