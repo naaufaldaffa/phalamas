@@ -189,22 +189,22 @@
                     </p>
 
                     <a
-            href="#contact"
-            class="mt-12 items-center justify-center gap-5 rounded-lg bg-[#075056] px-8 py-4 text-sm font-medium text-white transition hover:bg-[#FF5B04]  hover:text-white motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none lg:inline-flex"
-        >
-            More About Us
+                        href="#contact"
+                        class="mt-7 inline-flex min-h-12 items-center justify-center gap-3 rounded-lg bg-[#075056] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#16232A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#075056] motion-safe:hover:-translate-y-0.5 motion-reduce:transition-none lg:mt-12 lg:gap-5 lg:px-8 lg:py-4"
+                    >
+                        More About Us
 
-            <svg
-                class="size-5 shrink-0"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                aria-hidden="true"
-            >
-                <path d="M6 18 18 6M6 6h12v12"/>
-            </svg>
-        </a>
+                        <svg
+                            class="size-5 shrink-0"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            aria-hidden="true"
+                        >
+                            <path d="M6 18 18 6M6 6h12v12"/>
+                        </svg>
+                    </a>
                 </div>
             </div>
         </section>
