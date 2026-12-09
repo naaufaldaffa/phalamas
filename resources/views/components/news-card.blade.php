@@ -9,7 +9,7 @@
     ));
 @endphp
 
-<article class="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-[#075056]/10 bg-white transition-shadow duration-300 hover:shadow-lg hover:shadow-[#16232A]/5">
+<article {{ $attributes->class('group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-[#075056]/10 bg-white transition-shadow duration-300 hover:shadow-lg hover:shadow-[#16232A]/5') }}>
     <a
         href="{{ $articleUrl }}"
         class="block aspect-video shrink-0 overflow-hidden bg-[#E4EEF0] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#FF5B04]"

@@ -1,5 +1,6 @@
 import './news-slider';
-import { initEntranceAnimations, initServiceStrip } from './motion';
+import { initEntranceAnimations } from './motion';
+import { initCargoCards } from './cargo-cards';
 
 (() => {
     const init = () => {
@@ -100,7 +101,7 @@ import { initEntranceAnimations, initServiceStrip } from './motion';
         }
 
         initEntranceAnimations();
-        initServiceStrip();
+        initCargoCards();
 
         // SLIDER NEWS
         document.querySelectorAll('[data-news-slider]')

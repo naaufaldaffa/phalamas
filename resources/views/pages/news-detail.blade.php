@@ -16,7 +16,7 @@
                 {{ $article->category?->name ?? 'Tanpa kategori' }}
             </p>
 
-            <h1 class="mt-4 wrap-break-word text-4xl font-semibold leading-tight tracking-tight md:text-6xl">
+            <h1 class="mt-4 wrap-break-word text-4xl font-semibold leading-tight tracking-tight md:text-6xl" data-reveal="hero">
                 {{ $article->name }}
             </h1>
 
@@ -34,6 +34,7 @@
                     src="{{ asset('storage/' . $article->thumbnail) }}"
                     alt="{{ $article->name }}"
                     class="mt-10 max-h-150 w-full rounded-3xl object-cover"
+                    data-reveal="image"
                 >
             @endif
 

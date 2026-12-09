@@ -39,7 +39,7 @@
 
         {{-- INTRO --}}
         <section class="mx-auto max-w-7xl px-5 md:px-10">
-            <div class="mx-auto max-w-3xl text-center" data-reveal>
+            <div class="mx-auto max-w-3xl text-center" data-reveal="hero">
                 <p class="text-sm font-semibold uppercase tracking-widest text-[#075056]">
                     Tentang Phalamas
                 </p>
@@ -55,7 +55,7 @@
                 </p>
             </div>
 
-            <figure class="mt-12 overflow-hidden rounded-3xl bg-[#075056]" data-reveal>
+            <figure class="mt-12 overflow-hidden rounded-3xl bg-[#075056]" data-reveal="image">
                 <img
                     src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1800&q=85"
                     alt="Ilustrasi kapal dan aktivitas logistik di kawasan pelabuhan"
@@ -86,16 +86,16 @@
         {{-- CERITA PERUSAHAAN --}}
         <section
             class="mx-auto mt-16 grid max-w-7xl items-center gap-10 px-5 md:px-10 lg:grid-cols-2 lg:gap-16"
-            data-reveal
         >
             <img
                 src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1000&q=85"
                 alt="Ilustrasi penanganan peti kemas untuk distribusi barang"
                 loading="lazy"
                 class="h-96 w-full rounded-3xl bg-[#E4EEF0] object-cover lg:h-120"
+                data-reveal="image"
             >
 
-            <div>
+            <div data-reveal="right">
                 <p class="text-sm font-semibold uppercase tracking-widest text-[#075056]">
                     Mitra di setiap pergerakan
                 </p>
@@ -142,7 +142,7 @@
             </header>
 
             <div class="mt-7 grid gap-4 lg:grid-cols-[1.15fr_1fr] lg:gap-5">
-                <figure class="relative isolate flex min-h-80 items-end overflow-hidden rounded-3xl bg-[#16232A] lg:min-h-112" data-reveal>
+                <figure class="relative isolate flex min-h-80 items-end overflow-hidden rounded-3xl bg-[#16232A] lg:min-h-112" data-reveal="image">
                     <img
                         src="{{ asset('images/vision-mission-port.webp') }}"
                         width="1200"
@@ -209,7 +209,7 @@
                 @foreach ($values as [$title, $iconPath, $description])
                     <article
                         class="flex flex-col rounded-2xl border border-[#075056]/40 bg-[#16232A] p-6 text-white transition-colors hover:bg-[#075056]"
-                        data-reveal
+                        data-reveal="card"
                         data-reveal-delay="{{ $loop->index * 65 }}"
                     >
                         <span class="grid size-11 place-items-center rounded-xl bg-[#E4EEF0] text-[#075056]">

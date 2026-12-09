@@ -35,18 +35,34 @@
             [
                 'Curah Kering',
                 'Pupuk, batu bara, klinker, semen curah, dan bahan baku industri.',
+                'dry-bulk',
+                'Timbunan batu bara dan konveyor di terminal curah',
+                'Muatan ditangani tanpa kemasan. Rencana bongkar muat mempertimbangkan jenis komoditas, alat yang tersedia, dan pengendalian debu atau tumpahan.',
+                'bg-[#075056]',
             ],
             [
                 'General Cargo',
                 'Baja, pipa, kayu gelondongan, serta material konstruksi.',
+                'general-cargo',
+                'Bundel pipa baja yang ditata di dermaga',
+                'Pipa, baja, dan material satuan memerlukan titik angkat serta penataan yang sesuai dengan bentuk dan bobot barang agar aman saat dipindahkan.',
+                'bg-[#16232A]',
             ],
             [
                 'Kargo Karungan',
                 'Semen sak, beras, gula, dan komoditas pangan lainnya.',
+                'bagged-cargo',
+                'Karung putih yang ditumpuk di palet pada gudang terminal',
+                'Kondisi kemasan dan susunan tumpukan diperhatikan selama pemindahan. Komoditas yang sensitif terhadap kelembapan memerlukan area yang sesuai.',
+                'bg-[#075056]',
             ],
             [
                 'Project Cargo',
                 'Alat berat, mesin pabrik, transformator, dan instalasi industri.',
+                'project-cargo',
+                'Transformator industri yang terikat pada trailer di pelabuhan',
+                'Dimensi, berat, dan titik angkat diperiksa untuk menentukan kebutuhan alat, penempatan muatan, dan akses angkutan lanjutan.',
+                'bg-[#16232A]',
             ],
         ];
     @endphp
@@ -55,7 +71,7 @@
 
         {{-- HERO --}}
         <section class="mx-auto max-w-7xl px-5 md:px-10">
-            <div class="mx-auto max-w-3xl text-center" data-reveal>
+            <div class="mx-auto max-w-3xl text-center" data-reveal="hero">
                 <p class="text-sm font-semibold uppercase tracking-widest text-[#075056]">
                     Layanan kami
                 </p>
@@ -81,8 +97,8 @@
                 </a>
             </div>
 
-            <div class="mt-12 grid gap-5 lg:grid-cols-3" data-reveal>
-                <figure class="relative overflow-hidden rounded-3xl bg-[#16232A] lg:col-span-2">
+            <div class="mt-12 grid gap-5 lg:grid-cols-3">
+                <figure class="relative overflow-hidden rounded-3xl bg-[#16232A] lg:col-span-2" data-reveal="image">
                     <img
                         src="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1400&q=85"
                         alt="Ilustrasi kapal pengangkut barang di kawasan pelabuhan"
@@ -95,7 +111,7 @@
                     </figcaption>
                 </figure>
 
-                <aside class="flex flex-col justify-between rounded-3xl bg-[#075056] p-8 text-white">
+                <aside class="flex flex-col justify-between rounded-3xl bg-[#075056] p-8 text-white" data-reveal="right">
                     <div>
                         <p class="text-sm uppercase tracking-widest text-white/65">
                             Jangkauan operasional
@@ -163,7 +179,8 @@
                 @foreach ($services as [$title, $description, $flow, $iconPath])
                     <article
                         class="flex flex-col rounded-3xl border border-[#16232A]/10 bg-[#E4EEF0]/25 p-7 transition duration-300 hover:border-[#075056]/40 hover:bg-[#E4EEF0] md:p-9"
-                        data-reveal
+                        data-reveal="card"
+                        data-reveal-delay="{{ ($loop->index % 2) * 85 }}"
                     >
                         <span class="grid size-14 place-items-center rounded-2xl bg-[#075056]/10 text-[#075056]">
                             <svg
@@ -197,28 +214,57 @@
         </section>
 
         {{-- JENIS KARGO --}}
-        <section class="mx-auto mt-20 max-w-7xl px-5 md:px-10" data-reveal>
-            <div class="rounded-3xl bg-[#16232A] p-8 text-white md:p-12">
-                <p class="text-sm font-semibold uppercase tracking-widest text-[#FF5B04]">
-                    Karakter muatan
-                </p>
+        <section id="karakter-muatan" class="mt-20 scroll-mt-28 bg-[#E4EEF0]/45" aria-labelledby="cargo-title">
+            <div class="relative isolate overflow-hidden">
+                <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-76 bg-linear-to-br from-[#16232A] to-[#075056] sm:h-82" aria-hidden="true"></div>
 
-                <h2 class="mt-4 text-3xl font-semibold md:text-4xl">
-                    Setiap kargo membutuhkan penanganan yang tepat.
-                </h2>
+                <div class="mx-auto max-w-7xl px-5 pb-12 pt-10 md:px-10 md:pt-14">
+                    <header class="mb-8 max-w-2xl text-white" data-reveal>
+                        <p class="text-xs font-semibold uppercase tracking-widest text-[#E4EEF0]">
+                            Karakter muatan
+                        </p>
 
-                <div class="mt-9 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-                    @foreach ($cargoes as [$title, $description])
-                        <div class="border-t border-white/20 pt-5">
-                            <h3 class="text-lg font-semibold">
-                                {{ $title }}
-                            </h3>
+                        <h2 id="cargo-title" class="mt-3 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">
+                            Setiap kargo membutuhkan penanganan yang tepat.
+                        </h2>
+                    </header>
 
-                            <p class="mt-3 text-sm leading-relaxed text-white/65">
-                                {{ $description }}
-                            </p>
-                        </div>
-                    @endforeach
+                    <div class="cargo-cards grid gap-4 sm:grid-cols-2 lg:gap-5">
+                        @foreach ($cargoes as [$title, $description, $image, $alt, $detail, $color])
+                            <article
+                                class="cargo-card group min-w-0 overflow-hidden rounded-2xl bg-white shadow-lg shadow-[#16232A]/10 hover:shadow-xl hover:shadow-[#075056]/15"
+                                data-reveal="card"
+                                data-reveal-delay="{{ ($loop->index % 4) * 65 }}"
+                                data-cargo-card
+                            >
+                                <div class="relative isolate h-48 w-full overflow-hidden {{ $color }} sm:h-52">
+                                    <img
+                                        src="{{ asset('images/cargo-' . $image . '.webp') }}"
+                                        alt="{{ $alt }}"
+                                        loading="lazy"
+                                        class="absolute inset-0 size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105 motion-safe:group-focus-within:scale-105"
+                                    >
+                                </div>
+
+                                <div class="px-5 py-5">
+                                    <h3 class="text-xl font-semibold tracking-tight text-[#075056]">
+                                        {{ $title }}
+                                    </h3>
+                                    <p class="mt-2 text-sm leading-relaxed text-slate-600 lg:min-h-16">
+                                        {{ $description }}
+                                    </p>
+
+                                    <details class="group/detail mt-4 border-t border-[#075056]/10">
+                                        <summary class="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-sm text-sm font-semibold text-[#075056] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#075056]">
+                                            <span>Detail penanganan <span class="sr-only">{{ $title }}</span></span>
+                                            @svg('heroicon-o-chevron-down', 'size-4 shrink-0 group-open/detail:rotate-180 motion-safe:transition-transform', ['aria-hidden' => 'true'])
+                                        </summary>
+                                        <p class="pb-1 text-sm leading-relaxed text-slate-600">{{ $detail }}</p>
+                                    </details>
+                                </div>
+                            </article>
+                        @endforeach
+                    </div>
                 </div>
             </div>
         </section>

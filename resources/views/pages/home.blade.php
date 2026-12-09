@@ -7,18 +7,22 @@
     $services = [
         [
             'title' => 'Distribusi Kargo Darat',
+            'icon' => 'heroicon-o-truck',
             'description' => 'Pengiriman dari pelabuhan menuju tujuan akhir dengan koordinasi yang terintegrasi.',
         ],
         [
             'title' => 'Cargo Handling',
+            'icon' => 'heroicon-o-cube',
             'description' => 'Penanganan berbagai jenis kargo dengan fokus pada keamanan dan kelancaran operasional.',
         ],
         [
             'title' => 'Receiving & Delivery',
+            'icon' => 'heroicon-o-archive-box-arrow-down',
             'description' => 'Penerimaan dan penyerahan kargo untuk mendukung kelancaran arus barang.',
         ],
         [
             'title' => 'Stevedoring',
+            'icon' => 'heroicon-o-arrows-up-down',
             'description' => 'Layanan bongkar muat kapal dengan mengutamakan efisiensi, keselamatan, dan standar K3.',
         ],
     ];
@@ -26,28 +30,43 @@
     $benefits = [
         [
             'title' => 'Fast & Secure Delivery',
+            'icon' => 'heroicon-o-shield-check',
             'description' => 'Koordinasi pengiriman dengan perhatian pada keamanan kargo sepanjang perjalanan.',
         ],
         [
             'title' => 'Custom Shipping Plans',
+            'icon' => 'heroicon-o-clipboard-document-list',
             'description' => 'Perencanaan logistik sesuai jenis muatan dan kebutuhan bisnis Anda.',
         ],
         [
             'title' => 'Operational Support',
+            'icon' => 'heroicon-o-phone-arrow-up-right',
             'description' => 'Komunikasi yang terhubung untuk mendukung kelancaran kegiatan logistik.',
         ],
     ];
 
     $stripServices = [
-        'Global Logistics',
-        'Land Transport',
-        'Cargo Handling',
-        'Container Shipping',
-        'Port Services',
-        'Sea Freight',
+        'Global Logistics' => null,
+        'Land Transport' => null,
+        'Cargo Handling' => null,
+        'Container Shipping' => null,
+        'Port Services' => null,
+        'Sea Freight' => null,
     ];
 
-    $aboutPhoto = 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1200&q=80';
+    $partners = [
+        'Arunika Maritime' => 'globe-alt',
+        'Lintas Kargo' => 'arrows-right-left',
+        'Jala Terminal' => 'squares-2x2',
+        'Teras Freight' => 'truck',
+        'Nusa Portworks' => 'building-office-2',
+        'Raya Supply' => 'rectangle-stack',
+    ];
+
+    $aboutTags = [
+        ['Trusted Logistics Partner', 'Built on trust. Driven by care.', 'check-badge', 'bottom-24 right-4 sm:right-12'],
+        ['Seamless Shipping', 'Moving cargo with confidence.', 'arrows-right-left', 'bottom-3 right-8 sm:right-24'],
+    ];
 @endphp
 
 @section('content')
@@ -67,13 +86,13 @@
 
             <div class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-[#16232A]/95 via-[#075056]/60 to-[#075056]/20"></div>
 
-            <div class="mx-auto w-full max-w-7xl px-5 pb-20 pt-40 md:px-10" data-reveal>
-                <p class="mb-7 text-xs tracking-[0.18em]">
+            <div class="mx-auto w-full max-w-7xl px-5 pb-20 pt-40 md:px-10">
+                <p class="mb-7 text-xs tracking-[0.18em]" data-reveal="hero">
                     <span class="mr-2 inline-block size-2 rounded-full bg-[#FF5B04]"></span>
                     PT. PHALAMAS WIRAMUSTI
                 </p>
 
-                <h1 class="max-w-4xl text-5xl font-semibold leading-[1.05] tracking-[-0.06em] sm:text-7xl lg:text-8xl">
+                <h1 class="home-hero-heading max-w-4xl text-5xl font-semibold leading-[1.05] tracking-[-0.04em] max-[359px]:text-[2.65rem] sm:text-7xl lg:text-8xl" data-reveal="hero" data-reveal-delay="80">
                     Moving cargo.<br>
 
                     <span class="font-normal text-[#E4EEF0]">
@@ -83,7 +102,7 @@
                     possibilities.
                 </h1>
 
-                <div class="mt-10 flex flex-wrap items-center gap-8">
+                <div class="mt-10 flex flex-wrap items-center gap-8" data-reveal="hero" data-reveal-delay="170">
                     <p class="max-w-sm text-sm leading-7 text-white/80">
                         Your trusted partner in maritime logistics.<br>
                         Solusi menyeluruh untuk perjalanan kargo Anda.
@@ -111,71 +130,37 @@
         </section>
 
         {{-- STRIP LAYANAN --}}
-        <section class="service-strip bg-[#FF5B04] text-[#16232A]" aria-label="Ringkasan layanan" data-service-strip>
-            <div class="service-strip__viewport">
-                <div class="service-strip__track">
-                    @for ($copy = 0; $copy < 2; $copy++)
-                        <ul
-                            class="service-strip__list"
-                            @if ($copy > 0) aria-hidden="true" @endif
-                        >
-                            @foreach ($stripServices as $service)
-                                <li class="service-strip__item">
-                                    {{ $service }}
-                                    <span aria-hidden="true">✦</span>
-                                </li>
-                            @endforeach
-                        </ul>
-                    @endfor
-                </div>
-            </div>
-
-            <button
-                type="button"
-                class="service-strip__toggle min-h-11 items-center rounded-lg border border-[#16232A]/25 px-3 text-xs font-semibold transition-colors hover:bg-[#16232A] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
-                aria-label="Jeda animasi strip layanan"
-                data-service-strip-toggle
-            >
-                Jeda
-            </button>
-        </section>
+        <x-loop-strip :items="$stripServices" label="Ringkasan layanan" class="bg-[#FF5B04] text-[#16232A]" />
 
         {{-- ABOUT US --}}
-        <section id="about" class="scroll-mt-28 bg-white py-20 lg:py-28" data-reveal>
+        <section id="about" class="scroll-mt-28 bg-white py-20 lg:py-28">
             <div class="mx-auto grid w-full max-w-7xl items-center gap-14 px-5 md:px-10 lg:grid-cols-2 lg:gap-24">
 
-                <div class="relative mx-auto w-full max-w-lg pb-8 pl-6 pt-8 sm:pl-10">
+                <div class="relative mx-auto w-full max-w-lg pb-8 pl-6 pt-8 sm:pl-10" data-reveal="image">
                     <div class="absolute inset-y-0 left-0 right-16 rounded-2xl bg-[#E4EEF0]"></div>
 
                     <img
-                        src="{{ $aboutPhoto }}"
+                        src="{{ asset('images/port-operations.webp') }}"
                         alt="Aktivitas logistik di pelabuhan, foto ilustrasi"
                         loading="lazy"
                         class="relative h-110 w-full rounded-2xl object-cover sm:h-130"
                     >
 
-                    <div class="absolute bottom-24 right-12 rounded-2xl border border-slate-100 bg-white px-5 py-4 shadow-lg">
-                        <p class="text-xs font-bold text-[#075056]">
-                            Trusted Logistics Partner
-                        </p>
+                    @foreach ($aboutTags as [$title, $caption, $icon, $position])
+                        <div class="absolute {{ $position }} flex items-center gap-3 rounded-2xl border border-slate-100 bg-white px-4 py-3 shadow-lg">
+                            <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-[#E4EEF0] text-[#075056]">
+                                @svg('heroicon-o-' . $icon, 'size-5', ['aria-hidden' => 'true'])
+                            </span>
 
-                        <p class="mt-1 text-[10px] text-slate-500">
-                            Built on trust. Driven by care.
-                        </p>
-                    </div>
-
-                    <div class="absolute bottom-3 right-24 rounded-2xl border border-slate-100 bg-white px-5 py-4 shadow-lg">
-                        <p class="text-xs font-bold text-[#075056]">
-                            Seamless Shipping
-                        </p>
-
-                        <p class="mt-1 text-[10px] text-slate-500">
-                            Moving cargo with confidence.
-                        </p>
-                    </div>
+                            <div>
+                                <p class="text-xs font-bold text-[#075056]">{{ $title }}</p>
+                                <p class="mt-1 text-[10px] text-slate-500">{{ $caption }}</p>
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
 
-                <div>
+                <div data-reveal="right">
                     <span class="mb-5 inline-block rounded-full border border-[#075056]/40 px-3 py-1 text-[11px] uppercase tracking-wider text-[#075056]">
                         About us
                     </span>
@@ -241,24 +226,19 @@
             class="scroll-mt-28 bg-white py-20 lg:py-28"
         >
             <div class="mx-auto w-full max-w-7xl px-5 md:px-10">
-                <div class="flex flex-col justify-between gap-6 md:flex-row">
+                <div class="grid items-end gap-5 md:grid-cols-[1.2fr_1fr]" data-reveal>
                     <h2 class="text-4xl leading-tight tracking-tight md:text-5xl">
                         Our <strong>Partnership</strong>
                     </h2>
 
-                    <p class="max-w-md text-sm leading-relaxed text-slate-600">
-                        Growing together through strong connections.<br>
+                    <p class="max-w-md text-sm leading-relaxed text-slate-600 md:justify-self-end">
                         Kolaborasi untuk rantai logistik yang lebih terhubung.
                     </p>
                 </div>
 
-                {{-- Ganti kotak ini dengan logo mitra resmi. --}}
-                <div class="mt-16 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
-                    @for ($i = 1; $i <= 6; $i++)
-                        <div class="grid h-24 place-items-center rounded-xl border border-dashed border-slate-300 text-sm font-semibold text-slate-400">
-                            Logo mitra {{ $i }}
-                        </div>
-                    @endfor
+                <div class="mt-9" data-reveal="image">
+                    <x-loop-strip :items="$partners" label="Contoh logo mitra" :partners="true" class="rounded-2xl border border-[#075056]/10 bg-[#E4EEF0]/45 text-[#075056]" />
+                    <p class="mt-3 text-xs text-slate-500">Nama dan logo mitra di atas adalah ilustrasi.</p>
                 </div>
             </div>
         </section>
@@ -269,7 +249,7 @@
             class="scroll-mt-28 bg-[#E4EEF0] py-20 lg:py-28"
         >
             <div class="mx-auto grid w-full max-w-7xl gap-12 px-5 md:px-10 lg:grid-cols-[0.9fr_1.4fr] lg:gap-20">
-                <div>
+                <div data-reveal="left">
                     <span class="mb-5 inline-block rounded-full border border-[#075056]/40 px-3 py-1 text-[11px] uppercase tracking-wider text-[#075056]">
                         What we do
                     </span>
@@ -289,10 +269,12 @@
                     @foreach ($services as $service)
                         <a
                             href="#contact"
+                            data-reveal="card"
+                            data-reveal-delay="{{ ($loop->index % 2) * 85 }}"
                             class="rounded-2xl p-6 transition duration-200 hover:shadow-xl hover:shadow-[#075056]/10 motion-safe:hover:-translate-y-1 motion-reduce:transition-none {{ in_array($loop->index, [1, 2]) ? 'bg-[#075056] text-white' : 'bg-white text-[#16232A]' }}"
                         >
-                            <span class="inline-grid size-10 place-items-center rounded-full border border-current/30 text-xs">
-                                0{{ $loop->iteration }}
+                            <span class="inline-grid size-10 place-items-center rounded-xl bg-current/10">
+                                @svg($service['icon'], 'size-6', ['aria-hidden' => 'true'])
                             </span>
 
                             <h3 class="mb-3 mt-9 text-lg font-semibold tracking-tight">
@@ -311,7 +293,7 @@
         {{-- WHY CHOOSE US --}}
         <section
             id="why-us"
-            class="relative isolate scroll-mt-28 overflow-hidden bg-[#16232A] py-20 text-white lg:py-28"
+            class="relative isolate scroll-mt-28 overflow-hidden bg-[#16232A] pb-6 pt-16 text-white lg:pb-8 lg:pt-24"
         >
             <img
                 src="{{ asset('images/Why Choose Us.jpg') }}"
@@ -322,8 +304,8 @@
 
             <div class="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-[#16232A]/95 via-[#16232A]/50 to-[#16232A]/80"></div>
 
-            <div class="mx-auto w-full max-w-7xl px-5 md:px-10">
-                <div class="flex flex-col items-start justify-between gap-7 lg:flex-row">
+            <div class="mx-auto flex min-h-132 w-full max-w-7xl flex-col px-5 md:px-10">
+                <div class="flex flex-col items-start justify-between gap-7 lg:flex-row" data-reveal>
                     <h2 class="max-w-3xl text-4xl leading-tight tracking-tight md:text-5xl">
                         <strong>Why businesses choose us</strong>
                         for their logistics and shipping?
@@ -337,20 +319,16 @@
                     </a>
                 </div>
 
-                <div class="mt-36 grid gap-4 md:grid-cols-3">
+                <div class="mt-auto grid gap-4 pt-20 md:grid-cols-3">
                     @foreach ($benefits as $benefit)
-                        <article class="rounded-2xl border border-white/40 bg-[#16232A]/70 p-7 backdrop-blur-md transition hover:bg-amber-600 hover:border-none">
-                            <svg
-                                class="mb-5 size-8"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                stroke-width="1.5"
-                                aria-hidden="true"
-                            >
-                                <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/>
-                                <path d="m8 12 3 3 5-6"/>
-                            </svg>
+                        <article
+                            class="rounded-2xl border border-white/30 bg-[#16232A]/85 p-6 backdrop-blur-md transition-colors hover:border-white/55 hover:bg-[#075056]"
+                            data-reveal="card"
+                            data-reveal-delay="{{ $loop->index * 75 }}"
+                        >
+                            <span class="mb-5 grid size-11 place-items-center rounded-xl bg-[#E4EEF0] text-[#075056]">
+                                @svg($benefit['icon'], 'size-6', ['aria-hidden' => 'true'])
+                            </span>
 
                             <h3 class="mb-3 text-lg font-semibold">
                                 {{ $benefit['title'] }}
@@ -485,7 +463,7 @@
 
                 <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
                     @forelse ($latestArticles as $article)
-                        <x-news-card :article="$article" />
+                        <x-news-card :article="$article" data-reveal="card" :data-reveal-delay="($loop->index % 3) * 75" />
                     @empty
                         <p class="col-span-full rounded-2xl border border-dashed border-[#075056]/25 bg-white px-6 py-10 text-center text-sm text-slate-600">
                             Belum ada berita terbaru.

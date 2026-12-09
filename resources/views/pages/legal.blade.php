@@ -41,7 +41,7 @@
 
         {{-- INTRO --}}
         <section class="mx-auto max-w-7xl px-5 md:px-10">
-            <div class="mx-auto max-w-3xl text-center" data-reveal>
+            <div class="mx-auto max-w-3xl text-center" data-reveal="hero">
                 <p class="text-sm font-semibold uppercase tracking-widest text-[#075056]">
                     Legal & compliance
                 </p>
@@ -113,7 +113,8 @@
                 @foreach ($documents as $document)
                     <article
                         class="flex flex-col overflow-hidden rounded-3xl border border-[#16232A]/10 bg-white"
-                        data-reveal
+                        data-reveal="card"
+                        data-reveal-delay="{{ ($loop->index % 4) * 65 }}"
                     >
                         @if ($document['image'])
                             <a
@@ -191,7 +192,7 @@
 
         {{-- KONTAK --}}
         <section class="mx-auto mt-16 max-w-7xl px-5 md:px-10" aria-labelledby="legal-contact-title" data-reveal>
-            <div class="relative isolate overflow-hidden rounded-3xl bg-[#FF5B04] px-6 py-10 text-[#16232A] ring-1 ring-[#16232A]/5 sm:p-12 lg:px-16 lg:py-20">
+            <div class="relative isolate overflow-hidden rounded-3xl bg-[#075056] px-6 py-10 text-white ring-1 ring-[#16232A]/5 sm:p-12 lg:px-16 lg:py-20">
                 <div class="legal-contact-rings pointer-events-none absolute inset-y-0 right-0 -z-10 w-1/2 opacity-30 lg:opacity-100" aria-hidden="true"></div>
 
                 <div class="max-w-lg lg:w-1/2">
@@ -199,7 +200,7 @@
                         Butuh dokumen legalitas Phalamas?
                     </h2>
 
-                    <p class="mt-4 max-w-md font-medium leading-relaxed">
+                    <p class="mt-4 max-w-md font-medium leading-relaxed text-white/85">
                         Hubungi tim kami untuk menanyakan dokumen perizinan
                         dan kelengkapan administrasi kerja sama.
                     </p>
@@ -209,7 +210,7 @@
                             href="https://wa.me/6285312230433?text={{ rawurlencode('Halo tim Phalamas, saya ingin menanyakan dokumen legalitas untuk kerja sama.') }}"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#16232A] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#075056] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16232A]"
+                            class="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#E4EEF0] px-5 py-3 text-sm font-semibold text-[#075056] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
                             Hubungi via WhatsApp
                             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -219,7 +220,7 @@
 
                         <a
                             href="#dokumen-perusahaan"
-                            class="inline-flex min-h-12 items-center gap-3 rounded-full border border-[#16232A] bg-[#FF5B04] px-5 py-3 text-sm font-semibold transition-colors hover:bg-[#16232A] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#16232A]"
+                            class="inline-flex min-h-12 items-center gap-3 rounded-full border border-white/60 px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         >
                             Lihat daftar dokumen
                             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

@@ -7,7 +7,7 @@
         <div class="mx-auto w-full max-w-7xl">
 
             {{-- JUDUL HALAMAN --}}
-            <header class="mb-8 flex flex-col gap-5 lg:mb-10 lg:flex-row lg:items-end lg:justify-between">
+            <header class="mb-8 flex flex-col gap-5 lg:mb-10 lg:flex-row lg:items-end lg:justify-between" data-reveal="hero">
                 <div>
                     <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-[#075056]">
                         Phalamas Journal
@@ -28,6 +28,7 @@
             @if ($featured->isNotEmpty())
                 <section
                     class="relative overflow-hidden rounded-3xl bg-[#16232A]"
+                    data-reveal="image"
                     data-news-carousel
                     aria-roledescription="carousel"
                     aria-label="Sorotan berita"
@@ -215,7 +216,7 @@
             {{-- KATALOG BERITA --}}
             <div class="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 xl:grid-cols-3">
                 @forelse ($articles as $article)
-                    <x-news-card :article="$article" />
+                    <x-news-card :article="$article" data-reveal="card" :data-reveal-delay="($loop->index % 3) * 75" />
                 @empty
                     <div class="rounded-3xl border border-dashed border-[#075056]/25 bg-white px-6 py-16 text-center md:col-span-2 xl:col-span-3">
                         <h3 class="text-xl font-semibold">
